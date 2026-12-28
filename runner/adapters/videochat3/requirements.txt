@@ -1,0 +1,8 @@
+# Dedicated inference environment; the checkpoint supplies trusted custom code.
+torch>=2.6
+torchvision>=0.21
+transformers==4.57.1
+accelerate>=1.0
+qwen-vl-utils>=0.0.14
+Pillow>=10
+# Optional: flash-attn when attn_implementation=flash_attention_2 is requested.

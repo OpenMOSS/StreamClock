@@ -1,0 +1,8 @@
+# FastBench pins transformers 4.57.3; Qwen3-VL requires >=4.57.
+torch>=2.7.1
+torchvision>=0.22.1
+transformers==4.57.3
+accelerate>=1.12.0
+qwen-vl-utils==0.0.14
+safetensors>=0.7.0
+Pillow>=10
