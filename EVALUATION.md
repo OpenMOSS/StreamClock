@@ -1,6 +1,6 @@
 # StreamClock Evaluation Protocol
 
-All scoring code lives in `scoring/` and is invoked end-to-end by `runner/score_streamclock.py`.
+All scoring code lives in `scoring/` and is invoked end-to-end by `runner/score_streamclock.py`. Causal model rollouts are executed via `runner/run_streamclock.py` using any built-in adapter (`moss_vl_realtime`, `onestreamer`, `videochat3`, `aura`, `joyai`, `mock`) or a custom Python module exposing `create_session(checkpoint, **options)`.
 
 ---
 

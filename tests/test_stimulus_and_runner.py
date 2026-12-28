@@ -126,3 +126,103 @@ def test_dummy_video_stimulus_render_and_mock_runner_roundtrip(tmp_path: Path):
     # Ensure outputs are strictly JSON-serializable without NaN/Inf
     json.dumps(exact, allow_nan=False)
     json.dumps(tolerant, allow_nan=False)
+
+
+def test_moss_vl_realtime_adapter_contract_cpu():
+    """Verify public moss_vl_realtime registration, control-token parsing, and causal step contract."""
+    from PIL import Image
+    from runner.common import BUILTIN_ADAPTERS, load_adapter
+
+    assert "moss_vl_realtime" in BUILTIN_ADAPTERS
+    mod = load_adapter("moss_vl_realtime")
+    assert mod.DEFAULT_CHECKPOINT == "OpenMOSS-Team/MOSS-VL-Realtime"
+    assert mod.parse_output("<|round_start|><|silence|>")["action"] == "silence"
+    parsed = mod.parse_output("<|round_start|><|response|>12.0 seconds<|silence|>")
+    assert parsed["action"] == "response" and parsed["text"] == "12.0 seconds"
+
+    class FakeRealtimeSession:
+        def __init__(self, **kwargs):
+            self.kwargs = kwargs
+            self.started = False
+            self.closed = False
+            self.active = True
+            self.calls = []
+            self._out = []
+
+        def start(self):
+            self.started = True
+            self._out.append("<|silence|>")
+            return self
+
+        def push_frame(self, image, timestamp=None, *, drop_oldest=True):
+            self.calls.append(("frame", float(timestamp), drop_oldest))
+            self._out.append("<|silence|>")
+            return False
+
+        def push_prompt(self, prompt):
+            self.calls.append(("prompt", prompt))
+            self._out.extend(["<|round_start|>", "5.0 seconds", "<|silence|>"])
+
+        def poll_output(self, timeout=0.0):
+            return self._out.pop(0) if self._out else None
+
+        def close(self, timeout=5.0):
+            self.closed = True
+            self.active = False
+
+    created = []
+
+    def factory(**kwargs):
+        rt = FakeRealtimeSession(**kwargs)
+        created.append(rt)
+        return rt
+
+    class FakeFrameReader:
+        def __init__(self, _path):
+            self._img = Image.new("RGB", (16, 16), color=(0, 0, 0))
+
+        def at(self, timestamp):
+            return self._img, float(timestamp)
+
+        def close(self):
+            pass
+
+    doc = {
+        "item_id": "sc_T2_N_contract_en",
+        "task": "T2",
+        "arm": "N",
+        "lang": "en",
+        "fps_nominal": 1,
+        "schema_version": "streamclock-schema-v1-core",
+        "video_path": "media/base/fake.mp4",
+        "system": "Output <|silence|> when nothing is needed.",
+        "initial_user": "",
+        "decode_ts": [0.0, 1.0, 2.0],
+        "declared_ts": [0.0, 1.0, 2.0],
+        "inject_times": [2.0],
+        "inject_texts": ["[2.0 seconds] How long have we been watching?"],
+        "value_real": 5.0,
+        "value_declared": 5.0,
+    }
+
+    session = mod.create_session(
+        mod.DEFAULT_CHECKPOINT,
+        max_new_tokens=64,
+        session_factory=factory,
+    )
+    assert session.metadata["checkpoint"] == "OpenMOSS-Team/MOSS-VL-Realtime"
+    assert session.metadata["realtime_api"] == "model.create_realtime_session"
+    row = infer_doc(session, doc, frame_reader=FakeFrameReader)
+    validate_record(row, doc)
+    session.close()
+
+    assert len(created) == 1 and created[0].started and created[0].closed
+    assert created[0].kwargs["max_new_tokens"] >= 8192
+    assert created[0].calls == [
+        ("frame", 0.0, False),
+        ("frame", 1.0, False),
+        ("frame", 2.0, False),
+        ("prompt", "[2.0 seconds] How long have we been watching?"),
+    ]
+    assert row["model_response"][0]["content"] == "<|silence|>"
+    assert row["model_response"][2]["content"] == "5.0 seconds"

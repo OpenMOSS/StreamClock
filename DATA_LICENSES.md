@@ -11,6 +11,7 @@ Unless explicitly noted otherwise below, all source code (`scoring/`, `media_pre
 | Adapter | Provenance & License | Included Files |
 |---|---|---|
 | `runner/adapters/mock/` | Newly authored CPU-only mock session (`Apache-2.0`) | `adapter.py` |
+| `runner/adapters/moss_vl_realtime/` | Clean-room public Transformers adapter for `OpenMOSS-Team/MOSS-VL-Realtime` (`Apache-2.0`) | `adapter.py`, `requirements.txt` |
 | `runner/adapters/onestreamer/` | Adapted from `MCG-NJU/OneStreamer` (`Apache-2.0`) | `adapter.py`, upstream `LICENSE`, upstream `NOTICE`, `requirements.txt` |
 | `runner/adapters/videochat3/` | Adapted from `MCG-NJU/VideoChat3-4B` (`Apache-2.0`) | `adapter.py`, `native_session.py`, upstream `LICENSE`, `requirements.txt` |
 | `runner/adapters/aura/` | Clean-room self-written Hugging Face `transformers` adapter (`Apache-2.0`); **zero upstream source code copied** | `adapter.py`, `requirements.txt` |

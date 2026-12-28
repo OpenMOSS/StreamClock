@@ -20,6 +20,7 @@ ADAPTERS_ROOT = Path(__file__).resolve().parent / "adapters"
 
 BUILTIN_ADAPTERS = {
     "mock": "mock",
+    "moss_vl_realtime": "moss_vl_realtime",
     "onestreamer": "onestreamer",
     "videochat3": "videochat3",
     "aura": "aura",

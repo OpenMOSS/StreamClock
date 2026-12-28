@@ -165,7 +165,7 @@ def run_locked_shard(args, selected, checkpoint_str: str, identity: dict, shard:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--adapter", required=True, help="Built-in adapter (mock, onestreamer, videochat3, aura, joyai) or Python module path")
+    parser.add_argument("--adapter", required=True, help="Built-in adapter (mock, moss_vl_realtime, onestreamer, videochat3, aura, joyai) or Python module path")
     parser.add_argument("--checkpoint", type=str, default="mock", help="Local path or Hugging Face model repo ID")
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
     parser.add_argument("--media-root", type=Path, help="Base directory for resolving relative video_path fields")
