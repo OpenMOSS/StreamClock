@@ -5,7 +5,7 @@
 **Knowing the Time Is Not Keeping Time: Temporal Commitments for Streaming Video-Language Models**
 
 <p>
-  <a href="CITATION.bib"><img src="https://img.shields.io/badge/Paper-Preprint-b31b1b?style=flat-square&logo=arxiv&logoColor=white" alt="Paper Preprint"></a>
+  <a href="https://arxiv.org/abs/2612.44261"><img src="https://img.shields.io/badge/arXiv-2612.44261-b31b1b?style=flat-square&logo=arxiv&logoColor=white" alt="arXiv 2612.44261"></a>
   <a href="https://huggingface.co/datasets/OpenMOSS-Team/StreamClock"><img src="https://img.shields.io/badge/HF%20Dataset-OpenMOSS--Team%2FStreamClock-ffd21e?style=flat-square&logo=huggingface&logoColor=black" alt="Hugging Face Dataset"></a>
   <a href="https://github.com/OpenMOSS/MOSS-VL"><img src="https://img.shields.io/badge/OpenMOSS-MOSS--VL-2f6feb?style=flat-square&logo=github&logoColor=white" alt="OpenMOSS MOSS-VL"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-2da44e?style=flat-square" alt="License Apache-2.0"></a>
@@ -171,14 +171,16 @@ python3 runner/score_streamclock.py runs/moss_vl_realtime_main \
 
 ## Citation
 
-If you use StreamClock in your research, please cite the accompanying preprint (see [`CITATION.bib`](CITATION.bib)):
+If you use StreamClock in your research, please cite the accompanying paper (see [`CITATION.bib`](CITATION.bib)):
 
 ```bibtex
 @misc{tan2026streamclock,
-  title  = {Knowing the Time Is Not Keeping Time: Temporal Commitments for Streaming Video-Language Models},
-  author = {Tan, Chenkun and Wang, Pengyu and Zhou, Shaojun and Zhou, Qirui and Jiang, Botian and Qiu, Xipeng},
-  year   = {2026},
-  note   = {Preprint},
-  url    = {https://github.com/OpenMOSS/StreamClock}
+  title         = {Knowing the Time Is Not Keeping Time: Temporal Commitments for Streaming Video-Language Models},
+  author        = {Tan, Chenkun and Wang, Pengyu and Zhou, Shaojun and Zhou, Qirui and Jiang, Botian and Qiu, Xipeng},
+  year          = {2026},
+  eprint        = {2612.44261},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.44261}
 }
 ```

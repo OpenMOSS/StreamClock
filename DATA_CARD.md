@@ -1,5 +1,6 @@
 # StreamClock Data Card
 
+- **Paper (arXiv)**: <https://arxiv.org/abs/2612.44261>
 - **Code & Evaluation Suite**: <https://github.com/OpenMOSS/StreamClock>
 - **HuggingFace Benchmark Dataset**: <https://huggingface.co/datasets/OpenMOSS-Team/StreamClock>
 
